@@ -37,13 +37,13 @@ export function HeroSection() {
 
   return (
     <>
-      <section id="accueil" className="relative bg-gradient-to-r from-gray-900 to-black text-white py-20">
+      <section id="accueil" className="relative bg-gradient-to-r from-gray-900 to-black text-white py-16 md:py-20">
         <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div className="space-y-6">
               <div className="relative">
                 <h2 
-                  className={`text-4xl md:text-5xl font-extrabold leading-tight tracking-wide ${isAdminMode ? 'cursor-pointer hover:bg-white/10 p-2 rounded' : ''}`}
+                  className={`text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight tracking-wide ${isAdminMode ? 'cursor-pointer hover:bg-white/10 p-2 rounded' : ''}`}
                   style={{ fontFamily: 'Georgia, serif', textShadow: '2px 2px 4px rgba(0,0,0,0.3)' }}
                   onClick={() => isAdminMode && handleEdit('hero.title', heroTitle, 'Titre principal')}
                 >
@@ -68,15 +68,15 @@ export function HeroSection() {
               
               <div className="relative">
                 <p 
-                  className={`text-xl opacity-90 ${isAdminMode ? 'cursor-pointer hover:bg-white/10 p-2 rounded' : ''}`}
-                  onClick={() => isAdminMode && handleEdit('hero.subtitle', heroSubtitle, 'Sous-titre')}
+                  className={`text-base md:text-lg lg:text-xl text-gray-200 mb-6 md:mb-8 ${isAdminMode ? 'cursor-pointer hover:bg-white/10 p-2 rounded' : ''}`}
+                  onClick={() => isAdminMode && handleEdit('hero.subtitle', heroSubtitle, 'Sous-titre principal')}
                 >
                   {heroSubtitle}
                 </p>
                 {isAdminMode && (
                   <Button
                     size="sm"
-                    onClick={() => handleEdit('hero.subtitle', heroSubtitle, 'Sous-titre')}
+                    onClick={() => handleEdit('hero.subtitle', heroSubtitle, 'Sous-titre principal')}
                     className="absolute -top-2 -right-2 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full w-8 h-8 p-0"
                   >
                     <Edit className="w-4 h-4" />
@@ -84,22 +84,22 @@ export function HeroSection() {
                 )}
               </div>
               
-              <div className="flex flex-col sm:flex-row gap-4 pt-4">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4">
                 <Button 
-                  className="bg-yellow-500 hover:bg-yellow-600 text-white px-8 py-3 rounded-lg font-medium"
+                  className="bg-yellow-500 hover:bg-yellow-600 text-white px-6 sm:px-8 py-2 sm:py-3 rounded-lg font-medium text-sm sm:text-base"
                   onClick={() => {
-                    const contactSection = document.getElementById('contact');
-                    contactSection?.scrollIntoView({ behavior: 'smooth' });
+                    const element = document.getElementById('contact');
+                    element?.scrollIntoView({ behavior: 'smooth' });
                   }}
                 >
                   Demander un Devis
                 </Button>
                 <Button 
-                  variant="outline" 
-                  className="border-2 border-white bg-white text-blue-700 hover:bg-gray-100 hover:text-blue-800 px-8 py-3 rounded-lg font-medium"
+                  variant="ghost" 
+                  size="lg"
+                  className="text-white hover:text-blue-700 bg-white hover:bg-gray-100 px-6 sm:px-8 py-2 sm:py-3 rounded-lg font-medium text-sm sm:text-base"
                   onClick={() => {
-                    const produitsSection = document.getElementById('produits');
-                    produitsSection?.scrollIntoView({ behavior: 'smooth' });
+                    window.location.href = "/realisations";
                   }}
                 >
                   Nos Réalisations

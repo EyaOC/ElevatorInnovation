@@ -1,8 +1,8 @@
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { useAdminMode } from "@/hooks/use-admin-mode";
+import { useState, useEffect } from "react";
+import { Button } from "./ui/button";
+import { Edit, Menu, X, Settings } from "lucide-react";
+import { useAdminMode } from "../hooks/use-admin-mode";
 import { EditModal } from "./edit-modal";
-import { Settings, Edit, Menu } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import type { ContentSection } from "@shared/schema";
 
@@ -10,6 +10,7 @@ export function Navbar() {
   const { isAdminMode, toggleAdminMode } = useAdminMode();
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [editingContent, setEditingContent] = useState<{ key: string; content: string; title: string } | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const { data: contentSections } = useQuery<ContentSection[]>({
     queryKey: ['/api/content-sections'],
@@ -76,6 +77,18 @@ export function Navbar() {
               <a href="#contact" className="text-gray-700 hover:text-gray-900 transition-colors">Contact</a>
             </div>
 
+            {/* Menu Mobile */}
+            <div className="md:hidden">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="text-gray-700 hover:text-gray-900"
+              >
+                {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </Button>
+            </div>
+
             <div className="flex items-center space-x-4">
               <Button
                 onClick={toggleAdminMode}
@@ -85,11 +98,51 @@ export function Navbar() {
                 <Settings className="w-4 h-4 mr-2" />
                 Mode Édition
               </Button>
-              <Button variant="ghost" size="sm" className="md:hidden">
-                <Menu className="w-5 h-5 text-gray-700" />
-              </Button>
             </div>
           </div>
+
+          {/* Menu Mobile Dropdown */}
+          {mobileMenuOpen && (
+            <div className="md:hidden bg-white border-t border-gray-200 shadow-lg">
+              <div className="container mx-auto px-4 py-4 space-y-3">
+                <a 
+                  href="#accueil" 
+                  className="block text-gray-700 hover:text-gray-900 transition-colors py-2"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Accueil
+                </a>
+                <a 
+                  href="#services" 
+                  className="block text-gray-700 hover:text-gray-900 transition-colors py-2"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Services
+                </a>
+                <a 
+                  href="/realisations" 
+                  className="block text-gray-700 hover:text-gray-900 transition-colors py-2"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Réalisations
+                </a>
+                <a 
+                  href="#about" 
+                  className="block text-gray-700 hover:text-gray-900 transition-colors py-2"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  À Propos
+                </a>
+                <a 
+                  href="#contact" 
+                  className="block text-gray-700 hover:text-gray-900 transition-colors py-2"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  Contact
+                </a>
+              </div>
+            </div>
+          )}
         </div>
       </nav>
 

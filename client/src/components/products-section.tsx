@@ -81,8 +81,8 @@ export function ProductsSection() {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {projects?.map((project) => (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            {projects?.slice(0, 3).map((project, index) => (
               <div key={project.id} className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow relative">
                 <div className="relative">
                   <img 
@@ -101,19 +101,19 @@ export function ProductsSection() {
                   )}
                 </div>
                 
-                <div className="p-6">
+                <div className="p-4 sm:p-6">
                   <div className="relative">
-                    <h3 className="text-xl font-semibold mb-3">{project.title}</h3>
+                    <h3 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3">{project.title}</h3>
                   </div>
                   <div className="relative">
-                    <p className="text-gray-600 mb-4">{project.description}</p>
+                    <p className="text-sm sm:text-base text-gray-600 mb-3 sm:mb-4">{project.description}</p>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm text-gray-500">{project.status}</span>
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-0">
+                    <span className="text-xs sm:text-sm text-gray-500">{project.status}</span>
                     <Button 
                       variant="ghost" 
                       size="sm" 
-                      className="text-blue-700 hover:text-blue-800"
+                      className="text-blue-700 hover:text-blue-800 text-xs sm:text-sm"
                       onClick={() => {
                         window.location.href = "/realisations";
                         setTimeout(() => {
